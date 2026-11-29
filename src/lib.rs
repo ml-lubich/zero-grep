@@ -471,6 +471,103 @@ mod tests {
         std::fs::remove_dir_all(root).unwrap();
     }
 
+    #[test]
+    fn scan_covers_empty_inverted_and_output_modes() {
+        let re = RegexBuilder::new("beta").build().unwrap();
+        let args = test_args();
+        assert_eq!(
+            scan_text("sample", "", &re, &args, true),
+            (0, String::new())
+        );
+        assert_eq!(
+            scan_bytes("stdin", &[0xff], &re, &args, true),
+            (0, String::new())
+        );
+
+        let text = "alpha beta\nomega\nbeta\n";
+        let (count, output) = scan_text("sample", text, &re, &args, true);
+        assert_eq!(count, 2);
+        assert_eq!(output, "sample:1:alpha beta\nsample:3:beta\n");
+
+        let mut args = test_args();
+        args.only_matching = true;
+        assert_eq!(
+            scan_text("sample", text, &re, &args, true),
+            (2, "sample:1:beta\nsample:3:beta\n".into())
+        );
+
+        let mut args = test_args();
+        args.no_line_number = true;
+        args.no_filename = true;
+        assert_eq!(
+            scan_text("sample", text, &re, &args, false),
+            (2, "alpha beta\nbeta\n".into())
+        );
+
+        let mut args = test_args();
+        args.invert_match = true;
+        assert_eq!(
+            scan_text("sample", text, &re, &args, true),
+            (1, "sample:2:omega\n".into())
+        );
+
+        let re = RegexBuilder::new("$").multi_line(true).build().unwrap();
+        assert_eq!(
+            scan_text("sample", "alpha\n", &re, &test_args(), true),
+            (1, "sample:1:alpha\n".into())
+        );
+
+        let re = RegexBuilder::new(r"beta\nomega|beta")
+            .multi_line(true)
+            .build()
+            .unwrap();
+        let mut args = test_args();
+        args.only_matching = true;
+        assert_eq!(
+            scan_text("sample", "beta\nomega\nbeta\n", &re, &args, true),
+            (2, "sample:1:beta\nsample:3:beta\n".into())
+        );
+
+        let mut args = test_args();
+        args.invert_match = true;
+        args.count = true;
+        assert_eq!(
+            scan_text("sample", text, &re, &args, true),
+            (1, String::new())
+        );
+    }
+
+    #[test]
+    fn run_supports_word_glob_file_listing_and_stats() {
+        let root = std::env::temp_dir().join(format!("zero-grep-modes-{}", std::process::id()));
+        std::fs::create_dir_all(&root).unwrap();
+        let source = root.join("sample.rs");
+        std::fs::write(&source, "alphabetabeta\nbeta\n").unwrap();
+        std::fs::write(root.join("notes.txt"), "beta\n").unwrap();
+
+        let args = Args {
+            pattern: "beta".into(),
+            paths: vec![root.clone()],
+            word_regexp: true,
+            globs: vec!["*.rs".into()],
+            files: true,
+            ..test_args()
+        };
+        assert!(run(args).unwrap());
+
+        let args = Args {
+            pattern: "beta".into(),
+            paths: vec![source],
+            word_regexp: true,
+            stats: true,
+            no_filename: true,
+            no_line_number: true,
+            ..test_args()
+        };
+        assert!(run(args).unwrap());
+        std::fs::remove_dir_all(root).unwrap();
+    }
+
     #[cfg(unix)]
     #[test]
     fn scan_falls_back_when_mmap_is_unavailable() {
