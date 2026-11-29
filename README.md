@@ -29,7 +29,7 @@ zg -i 'unsafe' crates
 zg --no-index 'return' .
 ```
 
-`zg PATTERN [PATH ...]` uses regular expressions, follows `.gitignore`, skips hidden files and binary content by default, and prints matching file, line number, and line. It automatically builds `.zero-grep/` on the first directory search; changed and new files are searched directly until the index is rebuilt.
+`zg PATTERN [PATH ...]` uses regular expressions, follows `.gitignore`, skips hidden files and binary content by default, and prints matching file, line number, and line. It automatically builds `.zero-grep/` on the first directory search; changed and new files are searched directly until the index is rebuilt. `zg -v` selects non-matching lines. The CLI also supports fixed strings, whole-word matching, count-only output, matching substrings, globs, and stdin.
 
 | Option | Effect |
 |---|---|
@@ -41,6 +41,14 @@ zg --no-index 'return' .
 | `-j`, `--threads` | Set worker count |
 | `-q`, `--quiet` | Exit status only |
 | `-l`, `--files-with-matches` | Print only matching file paths |
+| `-v`, `--invert-match` | Select lines that do not match |
+| `-c`, `--count` | Print matching line counts per file |
+| `-o`, `--only-matching` | Print each non-empty matching substring |
+| `-F`, `--fixed-strings` | Treat the pattern literally |
+| `-w`, `--word-regexp` | Match whole words |
+| `-g`, `--glob` | Restrict paths with a glob (repeatable) |
+| `--stdin` | Search standard input |
+| `--no-line-number`, `--no-filename` | Suppress output prefixes |
 
 ## How it works
 
@@ -60,5 +68,7 @@ cargo test
 cargo clippy --all-targets -- -D warnings
 cargo llvm-cov --summary-only --fail-under-lines 95
 ```
+
+Install from source with `cargo install --git https://github.com/ml-lubich/zero-grep`. For managed binaries, use `uv tool install zero-grep` or `pipx install zero-grep`; `pip install zero-grep` installs into the active Python environment. macOS, Linux, and Windows wheels are built in CI.
 
 MIT licensed. Contributions welcome.

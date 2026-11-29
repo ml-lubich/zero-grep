@@ -5,7 +5,7 @@ use rayon::prelude::*;
 use regex::RegexBuilder;
 use std::{
     fs::File,
-    io::Read,
+    io::{self, Read},
     path::{Path, PathBuf},
 };
 mod index;
@@ -47,6 +47,39 @@ struct Args {
     /// Print only paths with matches
     #[arg(short = 'l', long)]
     files_with_matches: bool,
+    /// Invert the match: select non-matching lines
+    #[arg(short = 'v', long)]
+    invert_match: bool,
+    /// Print line numbers
+    #[arg(long)]
+    no_line_number: bool,
+    /// Suppress file names when searching one file
+    #[arg(long)]
+    no_filename: bool,
+    /// Print the number of matching lines per file
+    #[arg(short = 'c', long)]
+    count: bool,
+    /// Print only the matched (non-empty) parts of lines
+    #[arg(short = 'o', long)]
+    only_matching: bool,
+    /// Match whole words
+    #[arg(short = 'w', long)]
+    word_regexp: bool,
+    /// Treat pattern as a literal string
+    #[arg(short = 'F', long)]
+    fixed_strings: bool,
+    /// Include or exclude paths matching a glob (repeatable)
+    #[arg(short = 'g', long = "glob", value_name = "GLOB")]
+    globs: Vec<String>,
+    /// List files that would be searched
+    #[arg(long)]
+    files: bool,
+    /// Show search statistics
+    #[arg(long)]
+    stats: bool,
+    /// Search stdin
+    #[arg(long)]
+    stdin: bool,
 }
 
 pub fn cli() -> u8 {
@@ -54,7 +87,16 @@ pub fn cli() -> u8 {
 }
 
 fn cli_from(args: impl IntoIterator<Item = std::ffi::OsString>) -> u8 {
-    let args = Args::parse_from(std::iter::once(std::ffi::OsString::from("zg")).chain(args));
+    let mut raw: Vec<_> = args.into_iter().collect();
+    if let Some(pattern) = raw
+        .iter()
+        .position(|arg| !arg.to_string_lossy().starts_with('-'))
+        && pattern + 1 < raw.len()
+        && raw[pattern + 1] != "--"
+    {
+        raw.insert(pattern + 1, "--".into());
+    }
+    let args = Args::parse_from(std::iter::once(std::ffi::OsString::from("zg")).chain(raw));
     match run(args) {
         Ok(found) => {
             if found {
@@ -94,17 +136,45 @@ fn run(args: Args) -> Result<bool, Box<dyn std::error::Error>> {
             .num_threads(n)
             .build_global()?;
     }
-    let re = RegexBuilder::new(&args.pattern)
+    let paths = &args.paths;
+    let mut pattern = if args.fixed_strings {
+        regex::escape(&args.pattern)
+    } else {
+        args.pattern.clone()
+    };
+    if args.word_regexp {
+        pattern = format!(r"\b(?:{pattern})\b");
+    }
+    let re = RegexBuilder::new(&pattern)
         .case_insensitive(args.ignore_case)
         .build()?;
     let mut files = Vec::new();
-    if args.paths.len() == 1 && args.paths[0].is_dir() && !args.no_index {
-        let root = &args.paths[0];
+    if args.stdin {
+        let mut text = String::new();
+        io::stdin().read_to_string(&mut text)?;
+        let output = scan_bytes("(standard input)", text.as_bytes(), &re, &args, true);
+        if !args.quiet {
+            print!("{}", output.1);
+        }
+        return Ok(output.0 != 0);
+    }
+    if paths.len() == 1
+        && paths[0].is_dir()
+        && !args.no_index
+        && args.globs.is_empty()
+        && !args.files
+    {
+        let root = &paths[0];
         let index = index::SearchIndex::open(root, args.index, args.hidden, args.no_ignore)?;
-        let candidates = if args.ignore_case {
+        let candidates = if args.ignore_case
+            || args.fixed_strings
+            || args.word_regexp
+            || args.invert_match
+            || !args.globs.is_empty()
+        {
             None
         } else {
-            index.candidates(&args.pattern)
+            index.candidates(&pattern)
         };
         let (fresh, mut dirty) = index.fresh_files(root, args.hidden, args.no_ignore);
         if let Some(candidates) = candidates {
@@ -120,7 +190,7 @@ fn run(args: Args) -> Result<bool, Box<dyn std::error::Error>> {
             files.extend(fresh.into_iter().map(|p| root.join(p)));
         }
     } else {
-        for root in &args.paths {
+        for root in paths {
             if root.is_file() {
                 files.push(root.clone());
                 continue;
@@ -130,6 +200,9 @@ fn run(args: Args) -> Result<bool, Box<dyn std::error::Error>> {
                 .ignore(!args.no_ignore)
                 .git_ignore(!args.no_ignore)
                 .parents(!args.no_ignore);
+            for glob in &args.globs {
+                walk.add(glob);
+            }
             files.extend(
                 walk.build()
                     .filter_map(Result::ok)
@@ -138,25 +211,38 @@ fn run(args: Args) -> Result<bool, Box<dyn std::error::Error>> {
             );
         }
     }
-    let mut hits: Vec<(PathBuf, String)> = files
+    if args.files {
+        files.sort_unstable();
+        for path in &files {
+            println!("{}", path.display());
+        }
+        return Ok(!files.is_empty());
+    }
+    let mut hits: Vec<(PathBuf, usize, String)> = files
         .par_iter()
-        .filter_map(|p| scan(p, &re).map(|s| (p.clone(), s)))
+        .filter_map(|p| scan(p, &re, &args).map(|(count, s)| (p.clone(), count, s)))
         .collect();
     hits.sort_unstable_by(|a, b| a.0.cmp(&b.0));
     let found = !hits.is_empty();
+    let total_matches: usize = hits.iter().map(|(_, n, _)| n).sum();
     if !args.quiet {
-        for (path, hit) in hits {
+        for (path, count, hit) in hits {
             if args.files_with_matches {
                 println!("{}", path.display());
+            } else if args.count {
+                println!("{}:{}", path.display(), count);
             } else {
                 print!("{hit}");
             }
         }
     }
+    if args.stats {
+        eprintln!("{} matches across {} files", total_matches, files.len());
+    }
     Ok(found)
 }
 
-fn scan(path: &Path, re: &regex::Regex) -> Option<String> {
+fn scan(path: &Path, re: &regex::Regex, args: &Args) -> Option<(usize, String)> {
     let file = File::open(path).ok()?;
     // mmap avoids copying regular files; fall back to buffered reads where mapping fails.
     let mapped = unsafe { Mmap::map(&file).ok() };
@@ -172,24 +258,103 @@ fn scan(path: &Path, re: &regex::Regex) -> Option<String> {
     if bytes.contains(&0) {
         return None;
     }
-    let text = std::str::from_utf8(bytes).ok()?;
+    let show_path = !args.no_filename;
+    let (count, output) = scan_bytes(&path.display().to_string(), bytes, re, args, show_path);
+    (count > 0).then_some((count, output))
+}
+
+fn scan_bytes(
+    label: &str,
+    bytes: &[u8],
+    re: &regex::Regex,
+    args: &Args,
+    show_path: bool,
+) -> (usize, String) {
+    let Ok(text) = std::str::from_utf8(bytes) else {
+        return (0, String::new());
+    };
     let mut out = String::new();
+    let mut count = 0;
     for (line_number, line) in text.lines().enumerate() {
-        if re.is_match(line) {
-            out.push_str(&format!(
-                "{}:{}:{}\n",
-                path.display(),
-                line_number + 1,
-                line
-            ));
+        let matched = re.is_match(line) != args.invert_match;
+        if matched {
+            count += 1;
+            if args.count || args.files_with_matches || args.quiet {
+                continue;
+            }
+            if args.only_matching {
+                for m in re.find_iter(line).filter(|m| !m.as_str().is_empty()) {
+                    out.push_str(&format_line(
+                        label,
+                        show_path,
+                        !args.no_line_number,
+                        line_number + 1,
+                        m.as_str(),
+                    ));
+                }
+            } else {
+                out.push_str(&format_line(
+                    label,
+                    show_path,
+                    !args.no_line_number,
+                    line_number + 1,
+                    line,
+                ));
+            }
         }
     }
-    (!out.is_empty()).then_some(out)
+    (count, out)
+}
+
+fn format_line(
+    label: &str,
+    show_path: bool,
+    line_numbers: bool,
+    number: usize,
+    line: &str,
+) -> String {
+    let mut out = String::new();
+    if show_path {
+        out.push_str(label);
+        out.push(':');
+    }
+    if line_numbers {
+        out.push_str(&number.to_string());
+        out.push(':');
+    }
+    out.push_str(line);
+    out.push('\n');
+    out
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+    fn test_args() -> Args {
+        Args {
+            pattern: String::new(),
+            paths: vec![],
+            ignore_case: false,
+            hidden: false,
+            no_ignore: false,
+            threads: None,
+            index: false,
+            no_index: true,
+            quiet: false,
+            files_with_matches: false,
+            invert_match: false,
+            no_line_number: false,
+            no_filename: false,
+            count: false,
+            only_matching: false,
+            word_regexp: false,
+            fixed_strings: false,
+            globs: vec![],
+            files: false,
+            stats: false,
+            stdin: false,
+        }
+    }
     #[test]
     fn regex_finds_lines_and_skips_binary() {
         let root = std::env::temp_dir().join(format!("zero-grep-test-{}", std::process::id()));
@@ -204,20 +369,21 @@ mod tests {
             .case_insensitive(true)
             .build()
             .unwrap();
+        let args = test_args();
         assert_eq!(
-            scan(&text, &re).unwrap(),
+            scan(&text, &re, &args).unwrap().1,
             format!("{}:2:Beta 42\n", text.display())
         );
-        assert!(scan(&bin, &re).is_none());
-        assert!(scan(&invalid, &re).is_none());
+        assert!(scan(&bin, &re, &args).is_none());
+        assert!(scan(&invalid, &re, &args).is_none());
         let re = RegexBuilder::new("a|e").build().unwrap();
-        assert_eq!(scan(&text, &re).unwrap().lines().count(), 3);
+        assert_eq!(scan(&text, &re, &args).unwrap().1.lines().count(), 3);
         let multiline = root.join("multiline.txt");
         std::fs::write(&multiline, "static\nint fn_probe()\n").unwrap();
         let re = RegexBuilder::new(r"static\s+int\s+\w+_probe\(")
             .build()
             .unwrap();
-        assert!(scan(&multiline, &re).is_none());
+        assert!(scan(&multiline, &re, &args).is_none());
         std::fs::remove_dir_all(root).unwrap();
     }
 
@@ -225,7 +391,7 @@ mod tests {
     #[test]
     fn scan_falls_back_when_mmap_is_unavailable() {
         let re = RegexBuilder::new("anything").build().unwrap();
-        assert!(scan(Path::new("/dev/null"), &re).is_none());
+        assert!(scan(Path::new("/dev/null"), &re, &test_args()).is_none());
     }
 
     #[cfg(windows)]
@@ -244,14 +410,8 @@ mod tests {
         let args = Args {
             pattern: "missing".into(),
             paths: vec![file],
-            ignore_case: false,
-            hidden: false,
-            no_ignore: false,
             threads: Some(1),
-            index: false,
-            no_index: true,
-            quiet: false,
-            files_with_matches: false,
+            ..test_args()
         };
         assert!(!run(args).unwrap());
         std::fs::remove_dir_all(root).unwrap();
@@ -265,14 +425,7 @@ mod tests {
         let args = Args {
             pattern: r"x\d+".into(),
             paths: vec![root.clone()],
-            ignore_case: false,
-            hidden: false,
-            no_ignore: false,
-            threads: None,
-            index: false,
-            no_index: true,
-            quiet: false,
-            files_with_matches: false,
+            ..test_args()
         };
         assert!(run(args).unwrap());
         std::fs::remove_dir_all(root).unwrap();

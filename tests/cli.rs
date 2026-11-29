@@ -1,7 +1,11 @@
 use std::{fs, process::Command};
 
 fn temp() -> std::path::PathBuf {
-    let p = std::env::temp_dir().join(format!("zg-cli-{}", std::process::id()));
+    let p = std::env::temp_dir().join(format!(
+        "zg-cli-{}-{}",
+        std::process::id(),
+        std::thread::current().name().unwrap_or("test")
+    ));
     fs::create_dir_all(&p).unwrap();
     p
 }
@@ -94,4 +98,55 @@ fn cli_help_works() {
             .unwrap()
             .contains("Fast, portable code search")
     );
+}
+
+#[test]
+fn cli_supports_invert_count_fixed_only_matching_and_stdin() {
+    let root = temp();
+    let file = root.join("sample.txt");
+    fs::write(&file, "alpha beta\nalpha\ngamma beta\n").unwrap();
+    let exe = env!("CARGO_BIN_EXE_zg");
+    let out = Command::new(exe)
+        .args(["-v", "beta", file.to_str().unwrap()])
+        .output()
+        .unwrap();
+    assert_eq!(out.status.code(), Some(0));
+    assert_eq!(
+        String::from_utf8(out.stdout).unwrap(),
+        format!("{}:2:alpha\n", file.display())
+    );
+    let out = Command::new(exe)
+        .args(["-c", "beta", file.to_str().unwrap()])
+        .output()
+        .unwrap();
+    assert_eq!(
+        String::from_utf8(out.stdout).unwrap(),
+        format!("{}:2\n", file.display())
+    );
+    let out = Command::new(exe)
+        .args(["-F", "-o", "alpha", file.to_str().unwrap()])
+        .output()
+        .unwrap();
+    assert_eq!(
+        String::from_utf8(out.stdout).unwrap(),
+        format!("{}:1:alpha\n{}:2:alpha\n", file.display(), file.display())
+    );
+    let out = Command::new(exe)
+        .args(["--stdin", "beta"])
+        .stdin(std::process::Stdio::piped())
+        .stdout(std::process::Stdio::piped())
+        .spawn()
+        .unwrap();
+    use std::io::Write;
+    out.stdin
+        .as_ref()
+        .unwrap()
+        .write_all(b"beta\nnone\n")
+        .unwrap();
+    let output = out.wait_with_output().unwrap();
+    assert_eq!(
+        String::from_utf8(output.stdout).unwrap(),
+        "(standard input):1:beta\n"
+    );
+    fs::remove_dir_all(root).unwrap();
 }
