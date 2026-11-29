@@ -15,12 +15,14 @@ p = argparse.ArgumentParser()
 p.add_argument("pattern")
 p.add_argument("path", type=Path)
 p.add_argument("--runs", type=int, default=9)
+p.add_argument("--zg", type=Path, help="zg binary to benchmark (defaults to PATH)")
 p.add_argument("--instant-grep", type=Path)
 p.add_argument("--json", type=Path, help="write measurements to this file")
 p.add_argument("--reuse-index", action="store_true", help="use existing indexes; report no build time")
 a = p.parse_args()
 root = a.path.resolve()
-tools = {"zero-grep": ["zg", a.pattern, str(root)], "ripgrep": ["rg", "-n", a.pattern, str(root)]}
+zg = str(a.zg.resolve()) if a.zg else "zg"
+tools = {"zero-grep": [zg, a.pattern, str(root)], "ripgrep": ["rg", "-n", a.pattern, str(root)]}
 if a.instant_grep:
     tools["instant-grep"] = [str(a.instant_grep), "-n", a.pattern, str(root)]
 
@@ -40,7 +42,7 @@ def run(cmd):
 index_build_ms = {}
 if not a.reuse_index:
     if "zero-grep" in tools:
-        index_build_ms["zero-grep"] = run(["zg", "--index", "-q", a.pattern, str(root)])[0]
+        index_build_ms["zero-grep"] = run([zg, "--index", "-q", a.pattern, str(root)])[0]
     if "instant-grep" in tools:
         index_build_ms["instant-grep"] = run([str(a.instant_grep), "--index", "-q", a.pattern, str(root)])[0]
 

@@ -5,7 +5,7 @@ use rayon::prelude::*;
 use regex::RegexBuilder;
 use std::{
     fs::File,
-    io::{self, Read},
+    io::{self, Read, Write},
     path::{Path, PathBuf},
 };
 mod index;
@@ -226,15 +226,18 @@ fn run(args: Args) -> Result<bool, Box<dyn std::error::Error>> {
     let found = !hits.is_empty();
     let total_matches: usize = hits.iter().map(|(_, n, _)| n).sum();
     if !args.quiet {
+        let stdout = io::stdout();
+        let mut stdout = io::BufWriter::with_capacity(256 * 1024, stdout.lock());
         for (path, count, hit) in hits {
             if args.files_with_matches {
-                println!("{}", path.display());
+                writeln!(stdout, "{}", path.display())?;
             } else if args.count {
-                println!("{}:{}", path.display(), count);
+                writeln!(stdout, "{}:{}", path.display(), count)?;
             } else {
-                print!("{hit}");
+                stdout.write_all(hit.as_bytes())?;
             }
         }
+        stdout.flush()?;
     }
     if args.stats {
         eprintln!("{} matches across {} files", total_matches, files.len());
