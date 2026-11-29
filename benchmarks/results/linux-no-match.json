@@ -1,0 +1,78 @@
+{
+  "pattern": "ZXQ_NOT_A_REAL_SYMBOL_917263",
+  "corpus": {
+    "name": "zero-grep-corpus-linux",
+    "commit": "ebb7a8dc1e74c705daffe11c2faf38ec2628f838",
+    "files": 97398,
+    "bytes": 1678604692
+  },
+  "machine": {
+    "os": "macOS-15.5-arm64-arm-64bit",
+    "cpu": "Apple M3 Max",
+    "memory_gb": 64.0
+  },
+  "tool_versions": {
+    "zero-grep": "zero-grep 0.1.1",
+    "ripgrep": "ripgrep 16.0.0",
+    "instant-grep": "source 5691129"
+  },
+  "runs": 9,
+  "index_build_and_first_search_ms": {},
+  "median_ms": {
+    "zero-grep": 152.052,
+    "ripgrep": 5274.02,
+    "instant-grep": 195.266
+  },
+  "sample_iqr_ms": {
+    "zero-grep": [
+      140.959,
+      195.305
+    ],
+    "ripgrep": [
+      5203.382,
+      5417.814
+    ],
+    "instant-grep": [
+      147.507,
+      251.467
+    ]
+  },
+  "samples_ms": {
+    "zero-grep": [
+      140.531,
+      210.464,
+      140.959,
+      259.008,
+      152.052,
+      179.875,
+      142.689,
+      195.305,
+      139.31
+    ],
+    "ripgrep": [
+      5461.943,
+      5417.814,
+      5201.479,
+      5274.02,
+      5006.658,
+      5247.625,
+      5203.382,
+      5415.802,
+      5525.267
+    ],
+    "instant-grep": [
+      208.396,
+      147.507,
+      256.178,
+      139.187,
+      195.266,
+      155.038,
+      279.752,
+      140.032,
+      251.467
+    ]
+  },
+  "output_lines": 0,
+  "outputs_match": true,
+  "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

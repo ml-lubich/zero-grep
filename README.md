@@ -1,66 +1,82 @@
-# zero-grep
+# zero-grep (`zg`)
 
-**Fast, indexed code search for large repositories.** `zg` is a cross-platform Rust grep CLI for developers and AI coding agents. It builds a local n-gram index, prunes files that cannot match, then verifies every candidate with a regular-expression scan.
+<div align="center">
+  <img src="assets/zg-hero.svg" alt="zg: indexed code search, written in Rust" width="100%">
+  <p>
+    <a href="https://github.com/ml-lubich/zero-grep/actions/workflows/ci.yml"><img src="https://github.com/ml-lubich/zero-grep/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI status"></a>
+    <a href="https://github.com/ml-lubich/zero-grep/releases"><img src="https://img.shields.io/github/v/release/ml-lubich/zero-grep?label=release" alt="Latest release"></a>
+    <a href="LICENSE"><img src="https://img.shields.io/github/license/ml-lubich/zero-grep" alt="MIT license"></a>
+    <img src="https://img.shields.io/badge/Rust-1.88%2B-orange?logo=rust" alt="Rust 1.88 or newer">
+  </p>
+  <p><strong>Search large codebases without scanning every file on every query.</strong><br>Build a local trigram index once. Recheck likely matches fast.</p>
+</div>
 
-![Benchmark chart: zero-grep, ripgrep, and instant-grep](benchmarks/latest.svg)
+## How fast?
 
-On a pinned Linux kernel checkout (97,398 files, 1.68 GB) on an Apple M3 Max, warm `zg` was 1.40× faster than instant-grep for `ACPI_COMPANION` and 1.03× faster for `MODULE_DEVICE_TABLE`, with exact output parity. A common `return` query was effectively tied, with `zg` about 1% slower. `zg` was 36× faster than ripgrep for `ACPI_COMPANION`. [Full results and method](benchmarks/README.md).
+![Benchmark chart comparing zg, ripgrep, and instant-grep](benchmarks/latest.svg)
+
+On one pinned Linux kernel checkout (97,398 files, 1.68 GB) on an Apple M3 Max, warm `zg` searches were up to **34.7× faster than ripgrep** and **1.8× faster than instant-grep** across the tested selective and no-match queries. Output hashes matched exactly for every comparison. Broad searches get less benefit: `return` was about **1% slower than instant-grep** in this run. Rebuilding the index and doing the first search took 8.7 seconds for `zg` and 5.8 seconds for instant-grep, so these warm results apply after the index exists.
+
+Those are measurements for one machine and corpus, not a universal speed promise. See the [full results and reproducible method](benchmarks/README.md).
 
 ## Install
 
 ```sh
+# Homebrew
 brew install ml-lubich/tap/zero-grep
-# or use the Python package for a managed CLI
+
+# Python tool installer
 uv tool install zero-grep
-# or install into an active Python environment
+
+# Or install into the active Python environment
 pip install zero-grep
-# install directly from the Rust source
+
+# Or build directly from Rust source
 cargo install --git https://github.com/ml-lubich/zero-grep
 ```
 
-Both install the short `zg` command. The uv entry point is a thin Python launcher into the same Rust engine.
+Each option installs the `zg` command. The Python package is a thin launcher for the same Rust search engine.
 
 ## Search
 
 ```sh
-zg 'ACPI_COMPANION' .
-zg 'static\s+int\s+\w+_probe\(' src
-zg -i 'unsafe' crates
-zg --no-index 'return' .
+zg 'ACPI_COMPANION' .                   # regular expression
+zg -F 'std::fs::read' src               # exact string
+zg -i 'unsafe' crates                   # ignore case
+zg -g '*.rs' 'static\s+fn' .            # filter paths
+zg -v 'TODO' src                        # lines without a match
+zg --no-index 'return' .                # scan without the index
 ```
 
-`zg PATTERN [PATH ...]` uses regular expressions, follows `.gitignore`, skips hidden files and binary content by default, and prints matching file, line number, and line. It automatically builds `.zero-grep/` on the first directory search; changed and new files are searched directly until the index is rebuilt. `zg -v` selects non-matching lines. The CLI also supports fixed strings, whole-word matching, count-only output, matching substrings, globs, and stdin.
+`zg PATTERN [PATH ...]` follows `.gitignore`, skips hidden files and binary content by default, and prints matching path, line number, and line. The first directory search builds `.zero-grep/`. Later searches check file metadata; changed and new files are searched directly, and `zg --index` rebuilds the index.
 
-| Option | Effect |
+| Flag | What it does |
 |---|---|
-| `-i`, `--ignore-case` | Case-insensitive matching |
-| `-H`, `--hidden` | Include hidden files |
-| `--no-ignore` | Ignore `.gitignore` rules |
-| `--index` | Rebuild the local index |
-| `--no-index` | Full scan without an index |
-| `-j`, `--threads` | Set worker count |
-| `-q`, `--quiet` | Exit status only |
-| `-l`, `--files-with-matches` | Print only matching file paths |
-| `-v`, `--invert-match` | Select lines that do not match |
-| `-c`, `--count` | Print matching line counts per file |
-| `-o`, `--only-matching` | Print each non-empty matching substring |
-| `-F`, `--fixed-strings` | Treat the pattern literally |
-| `-w`, `--word-regexp` | Match whole words |
-| `-g`, `--glob` | Restrict paths with a glob (repeatable) |
+| `-i` | Case-insensitive match |
+| `-H` | Include hidden files |
+| `-F` | Match a fixed string |
+| `-w` | Match whole words |
+| `-g GLOB` | Include paths matching a glob; repeatable |
+| `-v` | Select non-matching lines |
+| `-c` | Count matching lines per file |
+| `-l` | Print matching file paths only |
+| `-o` | Print each matching substring |
+| `-q` | Exit with match status only |
+| `-j N` | Set worker count |
+| `--no-index` / `--index` | Skip or rebuild the local index |
 | `--stdin` | Search standard input |
-| `--no-line-number`, `--no-filename` | Suppress output prefixes |
+
+Run `zg --help` for all options.
 
 ## How it works
 
-The index stores three-byte grams in compact, delta-encoded posting lists. Regex syntax is parsed to find required grams; alternations keep only grams common to every branch. Postings that cover more than 80% of files are omitted. Candidate files always go through the Rust regex engine, so the index only removes impossible files and never supplies results itself.
+The index maps three-byte sequences to files, using compact delta-encoded postings. zg parses regexes to find grams every possible match must contain. It intersects those file lists, then checks candidates with Rust's regex engine. The index only removes impossible files; it never supplies search results. Broad postings are omitted when they cover more than 80% of indexed files.
 
-## Platform and performance
+The design follows the trigram-indexing idea described in [Cursor's fast search write-up](https://cursor.com/blog/fast-regex-search), with an independent open-source implementation used as a benchmark reference: [instant-grep-rs](https://github.com/HP2706/instant-grep-rs). zg is independently implemented in Rust; it is not code from Cursor.
 
-The same Rust implementation builds on macOS, Linux, and Windows. The regex engine uses optimized automata on each target CPU; the index uses memory-mapped tables and postings. macOS-specific code is not required.
+## Platforms and development
 
-The published comparison includes ripgrep and the open-source instant-grep implementation. It does not compare Cursor’s hosted product: Cursor has not published a standalone binary that can run against the same local checkout. Full output parity was checked before timing. The regex case is compared only with ripgrep because instant-grep produced extra cross-line matches for that pattern.
-
-## Development
+The CLI builds on macOS, Linux, and Windows. GitHub releases include standalone binaries and Python wheels for macOS, Linux, and Windows.
 
 ```sh
 cargo fmt --check
@@ -68,7 +84,5 @@ cargo test
 cargo clippy --all-targets -- -D warnings
 cargo llvm-cov --summary-only --fail-under-lines 95
 ```
-
-Install from source with `cargo install --git https://github.com/ml-lubich/zero-grep`. For managed binaries, use `uv tool install zero-grep` or `pipx install zero-grep`; `pip install zero-grep` installs into the active Python environment. macOS, Linux, and Windows wheels are built in CI.
 
 MIT licensed. Contributions welcome.

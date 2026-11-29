@@ -12,7 +12,6 @@
     "memory_gb": 64.0
   },
   "runs": 9,
-  "index_build_ms": {},
   "median_ms": {
     "zero-grep": 529.801,
     "ripgrep": 4932.366,
@@ -54,5 +53,12 @@
     ]
   },
   "outputs_match": true,
-  "output_sha256": "59badabfb37a39d2462f849c2316eec24e817f6515366492821d43a8eab0b7be"
+  "output_sha256": "59badabfb37a39d2462f849c2316eec24e817f6515366492821d43a8eab0b7be",
+  "tool_versions": {
+    "zero-grep": "zero-grep 0.1.1",
+    "ripgrep": "ripgrep 16.0.0",
+    "instant-grep": "source 5691129"
+  },
+  "index_build_and_first_search_ms": {},
+  "output_lines": 10289
 }

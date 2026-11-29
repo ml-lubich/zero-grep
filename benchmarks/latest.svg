@@ -1,54 +1,145 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 520" role="img" aria-labelledby="title desc">
-<title id="title">Warm search latency on Linux kernel source</title>
-<desc id="desc">Logarithmic benchmark chart on 97,398 files and 1.68 gigabytes, Apple M3 Max. Lower is faster. Nine alternating runs per query.</desc>
-<rect width="100%" height="100%" rx="18" fill="#111820"/>
-<text x="32" y="42" fill="#f5f7fa" font-family="system-ui,sans-serif" font-size="24" font-weight="700">Search latency · warm index · lower is faster</text>
-<text x="32" y="70" fill="#9ba7b4" font-family="system-ui,sans-serif" font-size="13">Linux kernel ebb7a8dc1 · 97,398 files · 1.68 GB · Apple M3 Max · 9 alternating runs</text>
-<line x1="240.0" y1="108" x2="240.0" y2="502" stroke="#28333e"/>
-<text x="240.0" y="101" text-anchor="middle" fill="#93a0ae" font-family="system-ui,sans-serif" font-size="11">1 ms</text>
-<line x1="411.0" y1="108" x2="411.0" y2="502" stroke="#28333e"/>
-<text x="411.0" y="101" text-anchor="middle" fill="#93a0ae" font-family="system-ui,sans-serif" font-size="11">10 ms</text>
-<line x1="582.0" y1="108" x2="582.0" y2="502" stroke="#28333e"/>
-<text x="582.0" y="101" text-anchor="middle" fill="#93a0ae" font-family="system-ui,sans-serif" font-size="11">100 ms</text>
-<line x1="753.0" y1="108" x2="753.0" y2="502" stroke="#28333e"/>
-<text x="753.0" y="101" text-anchor="middle" fill="#93a0ae" font-family="system-ui,sans-serif" font-size="11">1,000 ms</text>
-<line x1="924.0" y1="108" x2="924.0" y2="502" stroke="#28333e"/>
-<text x="924.0" y="101" text-anchor="middle" fill="#93a0ae" font-family="system-ui,sans-serif" font-size="11">10,000 ms</text>
-<text x="32" y="145" fill="#e8edf2" font-family="ui-monospace,monospace" font-size="14">ACPI_COMPANION</text>
-<text x="32" y="164" fill="#62d6b5" font-family="system-ui,sans-serif" font-size="11">zero-grep</text>
-<rect x="240" y="153" width="363.5" height="13" rx="6" fill="#62d6b5"/>
-<text x="610.5" y="164" fill="#e3e8ed" font-family="ui-monospace,monospace" font-size="11">133.6 ms</text>
-<text x="32" y="182" fill="#8b95a7" font-family="system-ui,sans-serif" font-size="11">ripgrep</text>
-<rect x="240" y="171" width="630.3" height="13" rx="6" fill="#8b95a7"/>
-<text x="877.3" y="182" fill="#e3e8ed" font-family="ui-monospace,monospace" font-size="11">4,850.2 ms</text>
-<text x="32" y="200" fill="#b68aff" font-family="system-ui,sans-serif" font-size="11">instant-grep</text>
-<rect x="240" y="189" width="388.5" height="13" rx="6" fill="#b68aff"/>
-<text x="635.5" y="200" fill="#e3e8ed" font-family="ui-monospace,monospace" font-size="11">187.0 ms</text>
-<text x="32" y="237" fill="#e8edf2" font-family="ui-monospace,monospace" font-size="14">MODULE_DEVICE_TABLE</text>
-<text x="32" y="256" fill="#62d6b5" font-family="system-ui,sans-serif" font-size="11">zero-grep</text>
-<rect x="240" y="245" width="465.8" height="13" rx="6" fill="#62d6b5"/>
-<text x="712.8" y="256" fill="#e3e8ed" font-family="ui-monospace,monospace" font-size="11">529.8 ms</text>
-<text x="32" y="274" fill="#8b95a7" font-family="system-ui,sans-serif" font-size="11">ripgrep</text>
-<rect x="240" y="263" width="631.5" height="13" rx="6" fill="#8b95a7"/>
-<text x="878.5" y="274" fill="#e3e8ed" font-family="ui-monospace,monospace" font-size="11">4,932.4 ms</text>
-<text x="32" y="292" fill="#b68aff" font-family="system-ui,sans-serif" font-size="11">instant-grep</text>
-<rect x="240" y="281" width="467.9" height="13" rx="6" fill="#b68aff"/>
-<text x="714.9" y="292" fill="#e3e8ed" font-family="ui-monospace,monospace" font-size="11">544.6 ms</text>
-<text x="32" y="329" fill="#e8edf2" font-family="ui-monospace,monospace" font-size="14">static\s+int\s+\w+_probe\(</text>
-<text x="32" y="348" fill="#62d6b5" font-family="system-ui,sans-serif" font-size="11">zero-grep</text>
-<rect x="240" y="337" width="482.7" height="13" rx="6" fill="#62d6b5"/>
-<text x="729.7" y="348" fill="#e3e8ed" font-family="ui-monospace,monospace" font-size="11">664.6 ms</text>
-<text x="32" y="366" fill="#8b95a7" font-family="system-ui,sans-serif" font-size="11">ripgrep</text>
-<rect x="240" y="355" width="632.5" height="13" rx="6" fill="#8b95a7"/>
-<text x="879.5" y="366" fill="#e3e8ed" font-family="ui-monospace,monospace" font-size="11">5,000.9 ms</text>
-<text x="32" y="421" fill="#e8edf2" font-family="ui-monospace,monospace" font-size="14">return</text>
-<text x="32" y="440" fill="#62d6b5" font-family="system-ui,sans-serif" font-size="11">zero-grep</text>
-<rect x="240" y="429" width="577.8" height="13" rx="6" fill="#62d6b5"/>
-<text x="824.8" y="440" fill="#e3e8ed" font-family="ui-monospace,monospace" font-size="11">2,392.0 ms</text>
-<text x="32" y="458" fill="#8b95a7" font-family="system-ui,sans-serif" font-size="11">ripgrep</text>
-<rect x="240" y="447" width="627.4" height="13" rx="6" fill="#8b95a7"/>
-<text x="874.4" y="458" fill="#e3e8ed" font-family="ui-monospace,monospace" font-size="11">4,666.0 ms</text>
-<text x="32" y="476" fill="#b68aff" font-family="system-ui,sans-serif" font-size="11">instant-grep</text>
-<rect x="240" y="465" width="577.0" height="13" rx="6" fill="#b68aff"/>
-<text x="824.0" y="476" fill="#e3e8ed" font-family="ui-monospace,monospace" font-size="11">2,366.1 ms</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 983" role="img" aria-labelledby="title desc">
+<title id="title">Indexed code search benchmark</title>
+<desc id="desc">Warm search latency on 97,398 files and 1.68 gigabytes from Linux kernel commit ebb7a8dc1e74c705daffe11c2faf38ec2628f838, on Apple M3 Max. Nine alternating runs; output parity checked.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#111923"/><stop offset="1" stop-color="#172634"/></linearGradient><linearGradient id="zg" x1="0" x2="1"><stop stop-color="#35bd9a"/><stop offset="1" stop-color="#80f2cb"/></linearGradient></defs>
+<rect width="100%" height="100%" rx="24" fill="url(#bg)"/>
+<circle cx="1036" cy="58" r="86" fill="#53e0b2" opacity=".06"/>
+<text x="36" y="48" fill="#8bf0ce" font-family="ui-monospace,monospace" font-size="12" letter-spacing="2">ZERO-GREP  /  BENCHMARKS</text>
+<text x="36" y="90" fill="#f4f8fb" font-family="system-ui,sans-serif" font-size="32" font-weight="750">Search the Linux kernel. Skip the cold files.</text>
+<text x="36" y="119" fill="#a9b8c7" font-family="system-ui,sans-serif" font-size="14">Warm indexed searches · 97,398 tracked files · 1.68 GB · Apple M3 Max</text>
+<rect x="36" y="142" width="332" height="58" rx="14" fill="#202d3a" stroke="#314251"/>
+<text x="52" y="179" fill="#53e0b2" font-family="system-ui,sans-serif" font-size="25" font-weight="750">34.7×</text>
+<text x="140" y="176" fill="#d2dce5" font-family="system-ui,sans-serif" font-size="11">best query vs ripgrep</text>
+<rect x="392" y="142" width="332" height="58" rx="14" fill="#202d3a" stroke="#314251"/>
+<text x="408" y="179" fill="#bc9bff" font-family="system-ui,sans-serif" font-size="25" font-weight="750">1.80×</text>
+<text x="496" y="176" fill="#d2dce5" font-family="system-ui,sans-serif" font-size="11">best query vs instant-grep</text>
+<rect x="748" y="142" width="332" height="58" rx="14" fill="#202d3a" stroke="#314251"/>
+<text x="764" y="179" fill="#83b8ff" font-family="system-ui,sans-serif" font-size="25" font-weight="750">7/7</text>
+<text x="852" y="176" fill="#d2dce5" font-family="system-ui,sans-serif" font-size="11">queries with identical normalized output</text>
+<line x1="252.0" y1="199" x2="252.0" y2="889" stroke="#2b3946"/>
+<text x="252.0" y="192" text-anchor="middle" fill="#9babb9" font-family="system-ui,sans-serif" font-size="11">1 ms</text>
+<line x1="437.5" y1="199" x2="437.5" y2="889" stroke="#2b3946"/>
+<text x="437.5" y="192" text-anchor="middle" fill="#9babb9" font-family="system-ui,sans-serif" font-size="11">10 ms</text>
+<line x1="623.0" y1="199" x2="623.0" y2="889" stroke="#2b3946"/>
+<text x="623.0" y="192" text-anchor="middle" fill="#9babb9" font-family="system-ui,sans-serif" font-size="11">100 ms</text>
+<line x1="808.5" y1="199" x2="808.5" y2="889" stroke="#2b3946"/>
+<text x="808.5" y="192" text-anchor="middle" fill="#9babb9" font-family="system-ui,sans-serif" font-size="11">1,000 ms</text>
+<line x1="994.0" y1="199" x2="994.0" y2="889" stroke="#2b3946"/>
+<text x="994.0" y="192" text-anchor="middle" fill="#9babb9" font-family="system-ui,sans-serif" font-size="11">10,000 ms</text>
+<text x="36" y="230" fill="#f0f4f7" font-family="ui-monospace,monospace" font-size="13">ACPI_COMPANION</text>
+<text x="36" y="249" fill="#53e0b2" font-family="system-ui,sans-serif" font-size="10">zero-grep</text>
+<line x1="656.3" y1="245.0" x2="677.5" y2="245.0" stroke="#53e0b2" stroke-width="5" stroke-linecap="round" opacity=".36"/>
+<rect x="252" y="239" width="405.8" height="12" rx="6" fill="url(#zg)" opacity="1"/>
+<line x1="657.8" y1="238" x2="657.8" y2="252" stroke="#f4f8fb" stroke-width="1.5"/>
+<text x="665.8" y="249" fill="#edf2f6" font-family="ui-monospace,monospace" font-size="10">154.1 ms</text>
+<text x="36" y="266" fill="#98a7b8" font-family="system-ui,sans-serif" font-size="10">ripgrep</text>
+<line x1="942.2" y1="262.0" x2="944.7" y2="262.0" stroke="#98a7b8" stroke-width="5" stroke-linecap="round" opacity=".36"/>
+<rect x="252" y="256" width="690.9" height="12" rx="6" fill="url(#zg)" opacity="0.82" style="fill:#98a7b8"/>
+<line x1="942.9" y1="255" x2="942.9" y2="269" stroke="#f4f8fb" stroke-width="1.5"/>
+<text x="950.9" y="266" fill="#edf2f6" font-family="ui-monospace,monospace" font-size="10">5,305.5 ms</text>
+<text x="36" y="283" fill="#bc9bff" font-family="system-ui,sans-serif" font-size="10">instant-grep</text>
+<line x1="686.8" y1="279.0" x2="710.1" y2="279.0" stroke="#bc9bff" stroke-width="5" stroke-linecap="round" opacity=".36"/>
+<rect x="252" y="273" width="441.8" height="12" rx="6" fill="url(#zg)" opacity="0.82" style="fill:#bc9bff"/>
+<line x1="693.8" y1="272" x2="693.8" y2="286" stroke="#f4f8fb" stroke-width="1.5"/>
+<text x="701.8" y="283" fill="#edf2f6" font-family="ui-monospace,monospace" font-size="10">240.8 ms</text>
+<text x="36" y="319" fill="#f0f4f7" font-family="ui-monospace,monospace" font-size="13">devm_kzalloc</text>
+<text x="36" y="338" fill="#53e0b2" font-family="system-ui,sans-serif" font-size="10">zero-grep</text>
+<line x1="697.9" y1="334.0" x2="749.8" y2="334.0" stroke="#53e0b2" stroke-width="5" stroke-linecap="round" opacity=".36"/>
+<rect x="252" y="328" width="450.0" height="12" rx="6" fill="url(#zg)" opacity="1"/>
+<line x1="702.0" y1="327" x2="702.0" y2="341" stroke="#f4f8fb" stroke-width="1.5"/>
+<text x="710.0" y="338" fill="#edf2f6" font-family="ui-monospace,monospace" font-size="10">266.7 ms</text>
+<text x="36" y="355" fill="#98a7b8" font-family="system-ui,sans-serif" font-size="10">ripgrep</text>
+<line x1="936.8" y1="351.0" x2="943.4" y2="351.0" stroke="#98a7b8" stroke-width="5" stroke-linecap="round" opacity=".36"/>
+<rect x="252" y="345" width="690.0" height="12" rx="6" fill="url(#zg)" opacity="0.82" style="fill:#98a7b8"/>
+<line x1="942.0" y1="344" x2="942.0" y2="358" stroke="#f4f8fb" stroke-width="1.5"/>
+<text x="950.0" y="355" fill="#edf2f6" font-family="ui-monospace,monospace" font-size="10">5,243.1 ms</text>
+<text x="36" y="372" fill="#bc9bff" font-family="system-ui,sans-serif" font-size="10">instant-grep</text>
+<line x1="696.9" y1="368.0" x2="755.3" y2="368.0" stroke="#bc9bff" stroke-width="5" stroke-linecap="round" opacity=".36"/>
+<rect x="252" y="362" width="497.3" height="12" rx="6" fill="url(#zg)" opacity="0.82" style="fill:#bc9bff"/>
+<line x1="749.3" y1="361" x2="749.3" y2="375" stroke="#f4f8fb" stroke-width="1.5"/>
+<text x="757.3" y="372" fill="#edf2f6" font-family="ui-monospace,monospace" font-size="10">479.4 ms</text>
+<text x="36" y="408" fill="#f0f4f7" font-family="ui-monospace,monospace" font-size="13">MODULE_DEVICE_TABLE</text>
+<text x="36" y="427" fill="#53e0b2" font-family="system-ui,sans-serif" font-size="10">zero-grep</text>
+<line x1="712.6" y1="423.0" x2="760.9" y2="423.0" stroke="#53e0b2" stroke-width="5" stroke-linecap="round" opacity=".36"/>
+<rect x="252" y="417" width="505.3" height="12" rx="6" fill="url(#zg)" opacity="1"/>
+<line x1="757.3" y1="416" x2="757.3" y2="430" stroke="#f4f8fb" stroke-width="1.5"/>
+<text x="765.3" y="427" fill="#edf2f6" font-family="ui-monospace,monospace" font-size="10">529.8 ms</text>
+<text x="36" y="444" fill="#98a7b8" font-family="system-ui,sans-serif" font-size="10">ripgrep</text>
+<line x1="934.4" y1="440.0" x2="938.7" y2="440.0" stroke="#98a7b8" stroke-width="5" stroke-linecap="round" opacity=".36"/>
+<rect x="252" y="434" width="685.1" height="12" rx="6" fill="url(#zg)" opacity="0.82" style="fill:#98a7b8"/>
+<line x1="937.1" y1="433" x2="937.1" y2="447" stroke="#f4f8fb" stroke-width="1.5"/>
+<text x="945.1" y="444" fill="#edf2f6" font-family="ui-monospace,monospace" font-size="10">4,932.4 ms</text>
+<text x="36" y="461" fill="#bc9bff" font-family="system-ui,sans-serif" font-size="10">instant-grep</text>
+<line x1="716.8" y1="457.0" x2="761.1" y2="457.0" stroke="#bc9bff" stroke-width="5" stroke-linecap="round" opacity=".36"/>
+<rect x="252" y="451" width="507.5" height="12" rx="6" fill="url(#zg)" opacity="0.82" style="fill:#bc9bff"/>
+<line x1="759.5" y1="450" x2="759.5" y2="464" stroke="#f4f8fb" stroke-width="1.5"/>
+<text x="767.5" y="461" fill="#edf2f6" font-family="ui-monospace,monospace" font-size="10">544.6 ms</text>
+<text x="36" y="497" fill="#f0f4f7" font-family="ui-monospace,monospace" font-size="13">ZXQ_NOT_A_REAL_SYMBOL_917263</text>
+<text x="36" y="516" fill="#53e0b2" font-family="system-ui,sans-serif" font-size="10">zero-grep</text>
+<line x1="650.7" y1="512.0" x2="676.9" y2="512.0" stroke="#53e0b2" stroke-width="5" stroke-linecap="round" opacity=".36"/>
+<rect x="252" y="506" width="404.8" height="12" rx="6" fill="url(#zg)" opacity="1"/>
+<line x1="656.8" y1="505" x2="656.8" y2="519" stroke="#f4f8fb" stroke-width="1.5"/>
+<text x="664.8" y="516" fill="#edf2f6" font-family="ui-monospace,monospace" font-size="10">152.1 ms</text>
+<text x="36" y="533" fill="#98a7b8" font-family="system-ui,sans-serif" font-size="10">ripgrep</text>
+<line x1="941.4" y1="529.0" x2="944.6" y2="529.0" stroke="#98a7b8" stroke-width="5" stroke-linecap="round" opacity=".36"/>
+<rect x="252" y="523" width="690.5" height="12" rx="6" fill="url(#zg)" opacity="0.82" style="fill:#98a7b8"/>
+<line x1="942.5" y1="522" x2="942.5" y2="536" stroke="#f4f8fb" stroke-width="1.5"/>
+<text x="950.5" y="533" fill="#edf2f6" font-family="ui-monospace,monospace" font-size="10">5,274.0 ms</text>
+<text x="36" y="550" fill="#bc9bff" font-family="system-ui,sans-serif" font-size="10">instant-grep</text>
+<line x1="654.3" y1="546.0" x2="697.3" y2="546.0" stroke="#bc9bff" stroke-width="5" stroke-linecap="round" opacity=".36"/>
+<rect x="252" y="540" width="424.9" height="12" rx="6" fill="url(#zg)" opacity="0.82" style="fill:#bc9bff"/>
+<line x1="676.9" y1="539" x2="676.9" y2="553" stroke="#f4f8fb" stroke-width="1.5"/>
+<text x="684.9" y="550" fill="#edf2f6" font-family="ui-monospace,monospace" font-size="10">195.3 ms</text>
+<text x="36" y="586" fill="#f0f4f7" font-family="ui-monospace,monospace" font-size="13">PCI_DEVICE</text>
+<text x="36" y="605" fill="#53e0b2" font-family="system-ui,sans-serif" font-size="10">zero-grep</text>
+<line x1="664.6" y1="601.0" x2="703.3" y2="601.0" stroke="#53e0b2" stroke-width="5" stroke-linecap="round" opacity=".36"/>
+<rect x="252" y="595" width="414.7" height="12" rx="6" fill="url(#zg)" opacity="1"/>
+<line x1="666.7" y1="594" x2="666.7" y2="608" stroke="#f4f8fb" stroke-width="1.5"/>
+<text x="674.7" y="605" fill="#edf2f6" font-family="ui-monospace,monospace" font-size="10">171.9 ms</text>
+<text x="36" y="622" fill="#98a7b8" font-family="system-ui,sans-serif" font-size="10">ripgrep</text>
+<line x1="921.4" y1="618.0" x2="939.4" y2="618.0" stroke="#98a7b8" stroke-width="5" stroke-linecap="round" opacity=".36"/>
+<rect x="252" y="612" width="683.9" height="12" rx="6" fill="url(#zg)" opacity="0.82" style="fill:#98a7b8"/>
+<line x1="935.9" y1="611" x2="935.9" y2="625" stroke="#f4f8fb" stroke-width="1.5"/>
+<text x="943.9" y="622" fill="#edf2f6" font-family="ui-monospace,monospace" font-size="10">4,859.2 ms</text>
+<text x="36" y="639" fill="#bc9bff" font-family="system-ui,sans-serif" font-size="10">instant-grep</text>
+<line x1="683.0" y1="635.0" x2="713.6" y2="635.0" stroke="#bc9bff" stroke-width="5" stroke-linecap="round" opacity=".36"/>
+<rect x="252" y="629" width="449.7" height="12" rx="6" fill="url(#zg)" opacity="0.82" style="fill:#bc9bff"/>
+<line x1="701.7" y1="628" x2="701.7" y2="642" stroke="#f4f8fb" stroke-width="1.5"/>
+<text x="709.7" y="639" fill="#edf2f6" font-family="ui-monospace,monospace" font-size="10">265.6 ms</text>
+<text x="36" y="675" fill="#f0f4f7" font-family="ui-monospace,monospace" font-size="13">static\s+int\s+\w+_probe\(</text>
+<text x="36" y="694" fill="#53e0b2" font-family="system-ui,sans-serif" font-size="10">zero-grep</text>
+<line x1="735.0" y1="690.0" x2="782.2" y2="690.0" stroke="#53e0b2" stroke-width="5" stroke-linecap="round" opacity=".36"/>
+<rect x="252" y="684" width="523.6" height="12" rx="6" fill="url(#zg)" opacity="1"/>
+<line x1="775.6" y1="683" x2="775.6" y2="697" stroke="#f4f8fb" stroke-width="1.5"/>
+<text x="783.6" y="694" fill="#edf2f6" font-family="ui-monospace,monospace" font-size="10">664.6 ms</text>
+<text x="36" y="711" fill="#98a7b8" font-family="system-ui,sans-serif" font-size="10">ripgrep</text>
+<line x1="936.0" y1="707.0" x2="939.6" y2="707.0" stroke="#98a7b8" stroke-width="5" stroke-linecap="round" opacity=".36"/>
+<rect x="252" y="701" width="686.2" height="12" rx="6" fill="url(#zg)" opacity="0.82" style="fill:#98a7b8"/>
+<line x1="938.2" y1="700" x2="938.2" y2="714" stroke="#f4f8fb" stroke-width="1.5"/>
+<text x="946.2" y="711" fill="#edf2f6" font-family="ui-monospace,monospace" font-size="10">5,000.9 ms</text>
+<text x="36" y="764" fill="#f0f4f7" font-family="ui-monospace,monospace" font-size="13">return</text>
+<text x="36" y="783" fill="#53e0b2" font-family="system-ui,sans-serif" font-size="10">zero-grep</text>
+<line x1="875.2" y1="779.0" x2="883.1" y2="779.0" stroke="#53e0b2" stroke-width="5" stroke-linecap="round" opacity=".36"/>
+<rect x="252" y="773" width="626.8" height="12" rx="6" fill="url(#zg)" opacity="1"/>
+<line x1="878.8" y1="772" x2="878.8" y2="786" stroke="#f4f8fb" stroke-width="1.5"/>
+<text x="886.8" y="783" fill="#edf2f6" font-family="ui-monospace,monospace" font-size="10">2,392.0 ms</text>
+<text x="36" y="800" fill="#98a7b8" font-family="system-ui,sans-serif" font-size="10">ripgrep</text>
+<line x1="931.8" y1="796.0" x2="937.1" y2="796.0" stroke="#98a7b8" stroke-width="5" stroke-linecap="round" opacity=".36"/>
+<rect x="252" y="790" width="680.6" height="12" rx="6" fill="url(#zg)" opacity="0.82" style="fill:#98a7b8"/>
+<line x1="932.6" y1="789" x2="932.6" y2="803" stroke="#f4f8fb" stroke-width="1.5"/>
+<text x="940.6" y="800" fill="#edf2f6" font-family="ui-monospace,monospace" font-size="10">4,666.0 ms</text>
+<text x="36" y="817" fill="#bc9bff" font-family="system-ui,sans-serif" font-size="10">instant-grep</text>
+<line x1="877.6" y1="813.0" x2="883.6" y2="813.0" stroke="#bc9bff" stroke-width="5" stroke-linecap="round" opacity=".36"/>
+<rect x="252" y="807" width="625.9" height="12" rx="6" fill="url(#zg)" opacity="0.82" style="fill:#bc9bff"/>
+<line x1="877.9" y1="806" x2="877.9" y2="820" stroke="#f4f8fb" stroke-width="1.5"/>
+<text x="885.9" y="817" fill="#edf2f6" font-family="ui-monospace,monospace" font-size="10">2,366.1 ms</text>
+<circle cx="41" cy="852" r="5" fill="#53e0b2"/>
+<text x="52" y="856" fill="#c9d4de" font-family="system-ui,sans-serif" font-size="11">zero-grep</text>
+<circle cx="229" cy="852" r="5" fill="#98a7b8"/>
+<text x="240" y="856" fill="#c9d4de" font-family="system-ui,sans-serif" font-size="11">ripgrep</text>
+<circle cx="417" cy="852" r="5" fill="#bc9bff"/>
+<text x="428" y="856" fill="#c9d4de" font-family="system-ui,sans-serif" font-size="11">instant-grep</text>
+<text x="36" y="886" fill="#9babb9" font-family="system-ui,sans-serif" font-size="11">Median of 9 alternating release runs; whisker shows the middle 50% of samples. Warm index and page cache.</text>
+<text x="36" y="906" fill="#9babb9" font-family="system-ui,sans-serif" font-size="11">All plotted queries had identical normalized output. Selective queries benefit most; broad terms approach a full scan.</text>
+<text x="36" y="926" fill="#8bf0ce" font-family="system-ui,sans-serif" font-size="11">Rebuild + first search: zg 8.7s · instant-grep 5.8s</text>
 </svg>

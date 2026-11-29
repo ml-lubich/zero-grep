@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-labelledby="title desc">
+  <title id="title">zg — indexed code search</title>
+  <desc id="desc">A fast Rust search tool that indexes code once, then checks only files that could match.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#101923"/>
+      <stop offset="1" stop-color="#1c3440"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#86f2d0"/>
+      <stop offset="1" stop-color="#39c6a0"/>
+    </linearGradient>
+    <filter id="glow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="13"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="320" rx="26" fill="url(#background)"/>
+  <circle cx="1085" cy="84" r="110" fill="#53e0b2" opacity=".07"/>
+  <circle cx="1085" cy="84" r="44" fill="#53e0b2" opacity=".16" filter="url(#glow)"/>
+  <g transform="translate(735 65)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M0 20h118v52H0z" stroke="#627b8b" stroke-width="2"/>
+    <path d="M17 38h44M17 52h71" stroke="#8da2af" stroke-width="4"/>
+    <path d="M118 46h52M170 46v-29M170 46v30M170 17h43M170 76h43" stroke="#507384" stroke-width="3"/>
+    <rect x="213" y="5" width="150" height="25" rx="8" fill="#213a47" stroke="#466878" stroke-width="2"/>
+    <rect x="213" y="34" width="150" height="25" rx="8" fill="#1b3941" stroke="#53e0b2" stroke-width="2"/>
+    <rect x="213" y="63" width="150" height="25" rx="8" fill="#213a47" stroke="#466878" stroke-width="2"/>
+    <path d="M229 18h26M229 47h52M229 76h36" stroke="#b5c5cf" stroke-width="3"/>
+    <circle cx="327" cy="46" r="12" fill="#53e0b2" stroke="none"/>
+    <path d="m321 46 4 4 8-9" stroke="#10241f" stroke-width="3"/>
+    <path d="M363 46h42" stroke="#53e0b2" stroke-width="3"/>
+    <circle cx="423" cy="46" r="20" stroke="url(#accent)" stroke-width="4"/>
+    <path d="m438 61 15 15" stroke="#86f2d0" stroke-width="5"/>
+  </g>
+  <text x="72" y="76" fill="#8bf0ce" font-family="ui-monospace,monospace" font-size="15" letter-spacing="3">RUST · TRIGRAM INDEX · REGEX SEARCH</text>
+  <text x="68" y="177" fill="#f3f7f9" font-family="system-ui,-apple-system,sans-serif" font-size="86" font-weight="760" letter-spacing="-5">zg</text>
+  <text x="214" y="165" fill="#f3f7f9" font-family="system-ui,-apple-system,sans-serif" font-size="36" font-weight="650">Search large codebases.</text>
+  <text x="214" y="209" fill="#f3f7f9" font-family="system-ui,-apple-system,sans-serif" font-size="36" font-weight="650">Skip the files that cannot match.</text>
+  <text x="72" y="266" fill="#a9bcc7" font-family="system-ui,-apple-system,sans-serif" font-size="17">Build the local index once. Keep every result verified by the regex engine.</text>
+  <rect x="72" y="286" width="190" height="2" rx="1" fill="url(#accent)"/>
+</svg>

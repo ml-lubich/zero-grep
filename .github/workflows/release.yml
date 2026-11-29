@@ -43,17 +43,18 @@ jobs:
           path: dist/zg-${{ matrix.target }}${{ matrix.suffix }}
 
   release:
-    needs: binaries
+    needs: [binaries, python-distributions]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
         with:
-          pattern: zg-*
+          pattern: '*'
           merge-multiple: true
           path: dist
       - uses: softprops/action-gh-release@v2
         with:
           files: dist/*
+          generate_release_notes: true
 
   python-distributions:
     strategy:

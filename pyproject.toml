@@ -4,7 +4,7 @@ build-backend = "maturin"
 
 [project]
 name = "zero-grep"
-version = "0.1.1"
+version = "0.1.2"
 description = "Fast, indexed code search for large repositories"
 readme = "README.md"
 license = "MIT"

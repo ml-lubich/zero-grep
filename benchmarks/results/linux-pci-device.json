@@ -1,0 +1,64 @@
+{
+  "pattern": "PCI_DEVICE",
+  "corpus": {
+    "name": "zero-grep-corpus-linux",
+    "commit": "ebb7a8dc1e74c705daffe11c2faf38ec2628f838",
+    "files": 97398,
+    "bytes": 1678604692
+  },
+  "machine": {
+    "os": "macOS-15.5-arm64-arm-64bit",
+    "cpu": "Apple M3 Max",
+    "memory_gb": 64.0
+  },
+  "runs": 9,
+  "median_ms": {
+    "zero-grep": 171.924,
+    "ripgrep": 4859.225,
+    "instant-grep": 265.628
+  },
+  "samples_ms": {
+    "zero-grep": [
+      156.967,
+      271.838,
+      161.327,
+      330.463,
+      171.599,
+      223.878,
+      171.924,
+      271.113,
+      167.606
+    ],
+    "ripgrep": [
+      5178.591,
+      4898.306,
+      4859.225,
+      4592.073,
+      3245.606,
+      2912.153,
+      5079.724,
+      5357.346,
+      4059.861
+    ],
+    "instant-grep": [
+      243.004,
+      151.717,
+      325.685,
+      210.603,
+      318.763,
+      270.197,
+      308.09,
+      161.651,
+      265.628
+    ]
+  },
+  "outputs_match": true,
+  "output_sha256": "8ec25499981b529c4e1957485ff8ace3b13b1731b7f4cbde06a0674b1408c814",
+  "tool_versions": {
+    "zero-grep": "zero-grep 0.1.1",
+    "ripgrep": "ripgrep 16.0.0",
+    "instant-grep": "source 5691129"
+  },
+  "index_build_and_first_search_ms": {},
+  "output_lines": 13908
+}
