@@ -482,7 +482,7 @@ mod tests {
     #[test]
     fn scan_falls_back_when_windows_device_cannot_be_mapped() {
         let re = RegexBuilder::new("anything").build().unwrap();
-        assert!(scan(Path::new("NUL"), &re).is_none());
+        assert!(scan(Path::new("NUL"), &re, &test_args()).is_none());
     }
 
     #[test]
