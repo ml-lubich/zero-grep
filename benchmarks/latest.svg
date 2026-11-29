@@ -16,36 +16,39 @@
 <text x="924.0" y="101" text-anchor="middle" fill="#93a0ae" font-family="system-ui,sans-serif" font-size="11">10,000 ms</text>
 <text x="32" y="145" fill="#e8edf2" font-family="ui-monospace,monospace" font-size="14">ACPI_COMPANION</text>
 <text x="32" y="164" fill="#62d6b5" font-family="system-ui,sans-serif" font-size="11">zero-grep</text>
-<rect x="240" y="153" width="387.7" height="13" rx="6" fill="#62d6b5"/>
-<text x="634.7" y="164" fill="#e3e8ed" font-family="ui-monospace,monospace" font-size="11">185.1 ms</text>
+<rect x="240" y="153" width="363.5" height="13" rx="6" fill="#62d6b5"/>
+<text x="610.5" y="164" fill="#e3e8ed" font-family="ui-monospace,monospace" font-size="11">133.6 ms</text>
 <text x="32" y="182" fill="#8b95a7" font-family="system-ui,sans-serif" font-size="11">ripgrep</text>
-<rect x="240" y="171" width="630.6" height="13" rx="6" fill="#8b95a7"/>
-<text x="877.6" y="182" fill="#e3e8ed" font-family="ui-monospace,monospace" font-size="11">4,870.6 ms</text>
+<rect x="240" y="171" width="630.3" height="13" rx="6" fill="#8b95a7"/>
+<text x="877.3" y="182" fill="#e3e8ed" font-family="ui-monospace,monospace" font-size="11">4,850.2 ms</text>
 <text x="32" y="200" fill="#b68aff" font-family="system-ui,sans-serif" font-size="11">instant-grep</text>
-<rect x="240" y="189" width="392.8" height="13" rx="6" fill="#b68aff"/>
-<text x="639.8" y="200" fill="#e3e8ed" font-family="ui-monospace,monospace" font-size="11">198.3 ms</text>
+<rect x="240" y="189" width="388.5" height="13" rx="6" fill="#b68aff"/>
+<text x="635.5" y="200" fill="#e3e8ed" font-family="ui-monospace,monospace" font-size="11">187.0 ms</text>
 <text x="32" y="237" fill="#e8edf2" font-family="ui-monospace,monospace" font-size="14">MODULE_DEVICE_TABLE</text>
 <text x="32" y="256" fill="#62d6b5" font-family="system-ui,sans-serif" font-size="11">zero-grep</text>
-<rect x="240" y="245" width="467.1" height="13" rx="6" fill="#62d6b5"/>
-<text x="714.1" y="256" fill="#e3e8ed" font-family="ui-monospace,monospace" font-size="11">539.0 ms</text>
+<rect x="240" y="245" width="465.8" height="13" rx="6" fill="#62d6b5"/>
+<text x="712.8" y="256" fill="#e3e8ed" font-family="ui-monospace,monospace" font-size="11">529.8 ms</text>
 <text x="32" y="274" fill="#8b95a7" font-family="system-ui,sans-serif" font-size="11">ripgrep</text>
-<rect x="240" y="263" width="629.4" height="13" rx="6" fill="#8b95a7"/>
-<text x="876.4" y="274" fill="#e3e8ed" font-family="ui-monospace,monospace" font-size="11">4,793.1 ms</text>
+<rect x="240" y="263" width="631.5" height="13" rx="6" fill="#8b95a7"/>
+<text x="878.5" y="274" fill="#e3e8ed" font-family="ui-monospace,monospace" font-size="11">4,932.4 ms</text>
 <text x="32" y="292" fill="#b68aff" font-family="system-ui,sans-serif" font-size="11">instant-grep</text>
-<rect x="240" y="281" width="469.4" height="13" rx="6" fill="#b68aff"/>
-<text x="716.4" y="292" fill="#e3e8ed" font-family="ui-monospace,monospace" font-size="11">556.0 ms</text>
+<rect x="240" y="281" width="467.9" height="13" rx="6" fill="#b68aff"/>
+<text x="714.9" y="292" fill="#e3e8ed" font-family="ui-monospace,monospace" font-size="11">544.6 ms</text>
 <text x="32" y="329" fill="#e8edf2" font-family="ui-monospace,monospace" font-size="14">static\s+int\s+\w+_probe\(</text>
 <text x="32" y="348" fill="#62d6b5" font-family="system-ui,sans-serif" font-size="11">zero-grep</text>
-<rect x="240" y="337" width="474.1" height="13" rx="6" fill="#62d6b5"/>
-<text x="721.1" y="348" fill="#e3e8ed" font-family="ui-monospace,monospace" font-size="11">592.0 ms</text>
+<rect x="240" y="337" width="482.7" height="13" rx="6" fill="#62d6b5"/>
+<text x="729.7" y="348" fill="#e3e8ed" font-family="ui-monospace,monospace" font-size="11">664.6 ms</text>
 <text x="32" y="366" fill="#8b95a7" font-family="system-ui,sans-serif" font-size="11">ripgrep</text>
-<rect x="240" y="355" width="636.1" height="13" rx="6" fill="#8b95a7"/>
-<text x="883.1" y="366" fill="#e3e8ed" font-family="ui-monospace,monospace" font-size="11">5,247.1 ms</text>
+<rect x="240" y="355" width="632.5" height="13" rx="6" fill="#8b95a7"/>
+<text x="879.5" y="366" fill="#e3e8ed" font-family="ui-monospace,monospace" font-size="11">5,000.9 ms</text>
 <text x="32" y="421" fill="#e8edf2" font-family="ui-monospace,monospace" font-size="14">return</text>
 <text x="32" y="440" fill="#62d6b5" font-family="system-ui,sans-serif" font-size="11">zero-grep</text>
-<rect x="240" y="429" width="628.9" height="13" rx="6" fill="#62d6b5"/>
-<text x="875.9" y="440" fill="#e3e8ed" font-family="ui-monospace,monospace" font-size="11">4,764.5 ms</text>
+<rect x="240" y="429" width="577.8" height="13" rx="6" fill="#62d6b5"/>
+<text x="824.8" y="440" fill="#e3e8ed" font-family="ui-monospace,monospace" font-size="11">2,392.0 ms</text>
 <text x="32" y="458" fill="#8b95a7" font-family="system-ui,sans-serif" font-size="11">ripgrep</text>
-<rect x="240" y="447" width="630.2" height="13" rx="6" fill="#8b95a7"/>
-<text x="877.2" y="458" fill="#e3e8ed" font-family="ui-monospace,monospace" font-size="11">4,848.6 ms</text>
+<rect x="240" y="447" width="627.4" height="13" rx="6" fill="#8b95a7"/>
+<text x="874.4" y="458" fill="#e3e8ed" font-family="ui-monospace,monospace" font-size="11">4,666.0 ms</text>
+<text x="32" y="476" fill="#b68aff" font-family="system-ui,sans-serif" font-size="11">instant-grep</text>
+<rect x="240" y="465" width="577.0" height="13" rx="6" fill="#b68aff"/>
+<text x="824.0" y="476" fill="#e3e8ed" font-family="ui-monospace,monospace" font-size="11">2,366.1 ms</text>
 </svg>

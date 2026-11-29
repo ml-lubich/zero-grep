@@ -14,6 +14,11 @@ use std::{
 };
 
 const ROW_SIZE: usize = 16;
+const POSTING_LIMIT_PERCENT: usize = 80;
+
+fn posting_limit(file_count: usize) -> usize {
+    (file_count * POSTING_LIMIT_PERCENT / 100).max(1_000)
+}
 
 #[derive(Serialize, Deserialize)]
 struct Entry {
@@ -145,9 +150,9 @@ impl SearchIndex {
             &entries_tmp,
             bincode::serialize(&entries).map_err(io::Error::other)?,
         )?;
-        // Drop broad postings. A smaller subset of required grams remains a safe filter;
-        // queries with only broad grams transparently fall back to scanning.
-        let max_posting = (entries.len() / 5).max(1_000);
+        // Keep common postings too: they can still prune large repositories on broad terms.
+        // Very broad grams cost space but are discarded when they cover most files.
+        let max_posting = posting_limit(entries.len());
         let mut keys: Vec<u32> = postings
             .iter()
             .filter_map(|(gram, ids)| (ids.len() <= max_posting).then_some(*gram))
@@ -338,6 +343,12 @@ fn read_varints(bytes: &[u8]) -> Vec<u32> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn common_grams_remain_indexed_until_they_cover_most_files() {
+        assert_eq!(posting_limit(10_000), 8_000);
+        assert_eq!(posting_limit(100), 1_000);
+    }
     #[test]
     fn required_grams_are_safe_across_regex_alternation() {
         let hir = regex_syntax::Parser::new()

@@ -2,6 +2,7 @@
 """Alternating, output-checked wall-time comparison on one pinned corpus."""
 import argparse
 import hashlib
+import heapq
 import json
 import os
 import platform
@@ -52,11 +53,34 @@ def output_digest(cmd):
         if proc.returncode not in (0, 1):
             raise SystemExit(f"search failed: {cmd[0]}")
         output.seek(0)
-        lines = [line.rstrip(b"\r\n") for line in output if line.strip()]
+        chunks = []
+        lines = []
+        for line in output:
+            line = line.rstrip(b"\r\n")
+            if line.strip():
+                lines.append(line)
+            if len(lines) == 50_000:
+                chunks.append(write_sorted_chunk(lines))
+                lines = []
+        if lines:
+            chunks.append(write_sorted_chunk(lines))
     digest = hashlib.sha256()
-    for line in sorted(lines):
-        digest.update(line + b"\n")
+    for line in heapq.merge(*(read_chunk(chunk) for chunk in chunks)):
+        digest.update(line)
+    for chunk in chunks:
+        chunk.close()
     return digest.hexdigest()
+
+def write_sorted_chunk(lines):
+    chunk = tempfile.TemporaryFile()
+    for line in sorted(lines):
+        chunk.write(line + b"\n")
+    chunk.seek(0)
+    return chunk
+
+def read_chunk(chunk):
+    chunk.seek(0)
+    return chunk
 
 digests = {}
 for name, cmd in tools.items():

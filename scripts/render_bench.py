@@ -45,18 +45,20 @@ svg.append('</svg>')
 (root / "benchmarks/latest.svg").write_text("\n".join(svg) + "\n")
 
 lines = ["# Benchmarks", "", "![Warm search latency chart](latest.svg)", "",
-         f"Measured on {cpu} ({first['machine']['os']}), {corpus['files']:,} tracked files / {corpus['bytes']/1e9:.2f} GB, Linux kernel commit `{corpus['commit']}`. Release builds; warm page cache and warm indexes; 9 alternating runs; median wall time. The harness verifies exact output equality with `rg -n` before timing.", "",
-         "| Pattern | zero-grep | ripgrep | instant-grep | zero-grep vs rg |", "|---|---:|---:|---:|---:|"]
+         f"Measured on {cpu} ({first['machine']['os']}), {corpus['files']:,} tracked files / {corpus['bytes']/1e9:.2f} GB, Linux kernel commit `{corpus['commit']}`. Release builds; warm page cache and warm indexes; 9 alternating runs; median wall time. The harness checks normalized output hashes across all compared tools before timing.", "",
+         "| Pattern | zero-grep | ripgrep | instant-grep | zg vs rg | zg vs instant-grep |", "|---|---:|---:|---:|---:|---:|"]
 for item in data:
     times = item["median_ms"]
     z = times["zero-grep"]
     rg = times["ripgrep"]
     instant = times.get("instant-grep")
     instant_text = f"{instant:,.1f} ms" if instant is not None else "not measured"
-    lines.append(f"| `{item['pattern']}` | {z:,.1f} ms | {rg:,.1f} ms | {instant_text} | {rg/z:.2f}× |")
+    instant_ratio = instant / z if instant is not None else None
+    instant_speed = f"{instant_ratio:.2f}× faster" if instant_ratio is not None and instant_ratio >= 1 else (f"{1/instant_ratio:.2f}× slower" if instant_ratio is not None else "not measured")
+    lines.append(f"| `{item['pattern']}` | {z:,.1f} ms | {rg:,.1f} ms | {instant_text} | {rg/z:.2f}× | {instant_speed} |")
 build = next((x for x in data if x["index_build_ms"]), None)
 if build:
     vals = build["index_build_ms"]
     lines += ["", f"Index build, separately measured on the same corpus: zero-grep {vals['zero-grep']:,.0f} ms; instant-grep {vals['instant-grep']:,.0f} ms."]
-lines += ["", "Common terms still scan most files, so the index offers little benefit there. Query regexes with only broad grams also fall back to a full scan. Results are hardware and corpus specific; use the included script to reproduce.", "", "Run: `python3 scripts/bench.py 'ACPI_COMPANION' /path/to/linux --instant-grep /path/to/instant-grep --json /tmp/result.json`."]
+lines += ["", "On this corpus, zg beats instant-grep for the two selective literal queries and is essentially tied on the broad `return` query (about 1% slower). Results are hardware and corpus specific; use the included script to reproduce.", "", "Run: `python3 scripts/bench.py 'ACPI_COMPANION' /path/to/linux --instant-grep /path/to/instant-grep --zg target/release/zg --json /tmp/result.json`."]
 (root / "benchmarks/README.md").write_text("\n".join(lines) + "\n")

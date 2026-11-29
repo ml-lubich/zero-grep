@@ -1,9 +1,9 @@
 use clap::Parser;
 use ignore::WalkBuilder;
-use memmap2::Mmap;
 use rayon::prelude::*;
 use regex::RegexBuilder;
 use std::{
+    fmt::Write as FmtWrite,
     fs::File,
     io::{self, Read, Write},
     path::{Path, PathBuf},
@@ -147,6 +147,7 @@ fn run(args: Args) -> Result<bool, Box<dyn std::error::Error>> {
     }
     let re = RegexBuilder::new(&pattern)
         .case_insensitive(args.ignore_case)
+        .multi_line(true)
         .build()?;
     let mut files = Vec::new();
     if args.stdin {
@@ -246,23 +247,13 @@ fn run(args: Args) -> Result<bool, Box<dyn std::error::Error>> {
 }
 
 fn scan(path: &Path, re: &regex::Regex, args: &Args) -> Option<(usize, String)> {
-    let file = File::open(path).ok()?;
-    // mmap avoids copying regular files; fall back to buffered reads where mapping fails.
-    let mapped = unsafe { Mmap::map(&file).ok() };
-    let fallback;
-    let bytes: &[u8] = if let Some(ref m) = mapped {
-        m
-    } else {
-        let mut data = Vec::new();
-        File::open(path).ok()?.read_to_end(&mut data).ok()?;
-        fallback = data;
-        &fallback
-    };
-    if bytes.contains(&0) {
+    let mut text = String::new();
+    File::open(path).ok()?.read_to_string(&mut text).ok()?;
+    if text.contains('\0') {
         return None;
     }
     let show_path = !args.no_filename;
-    let (count, output) = scan_bytes(&path.display().to_string(), bytes, re, args, show_path);
+    let (count, output) = scan_text(&path.display().to_string(), &text, re, args, show_path);
     (count > 0).then_some((count, output))
 }
 
@@ -276,58 +267,143 @@ fn scan_bytes(
     let Ok(text) = std::str::from_utf8(bytes) else {
         return (0, String::new());
     };
+    scan_text(label, text, re, args, show_path)
+}
+
+fn scan_text(
+    label: &str,
+    text: &str,
+    re: &regex::Regex,
+    args: &Args,
+    show_path: bool,
+) -> (usize, String) {
+    if text.is_empty() {
+        return (0, String::new());
+    }
+    if !args.invert_match {
+        return scan_matches(text, re, args, label, show_path);
+    }
+    scan_lines(text, re, args, label, show_path)
+}
+
+fn scan_matches(
+    text: &str,
+    re: &regex::Regex,
+    args: &Args,
+    label: &str,
+    show_path: bool,
+) -> (usize, String) {
+    let mut out = String::new();
+    let mut count = 0;
+    let (mut cursor, mut line_start, mut line_number, mut last_match_line) = (0, 0, 0, usize::MAX);
+    for m in re.find_iter(text) {
+        if text[m.start()..m.end()].contains('\n') {
+            return scan_lines(text, re, args, label, show_path);
+        }
+        while let Some(relative_newline) = text[cursor..m.start()].find('\n') {
+            cursor += relative_newline + 1;
+            line_start = cursor;
+            line_number += 1;
+        }
+        if m.start() == text.len() && text.ends_with('\n') {
+            continue;
+        }
+        let line_end = text[m.end()..]
+            .find('\n')
+            .map_or(text.len(), |n| m.end() + n);
+        if last_match_line != line_number {
+            count += 1;
+            last_match_line = line_number;
+            if !args.count && !args.files_with_matches && !args.quiet && !args.only_matching {
+                append_line(
+                    &mut out,
+                    label,
+                    show_path,
+                    !args.no_line_number,
+                    line_number + 1,
+                    &text[line_start..line_end],
+                );
+            }
+        }
+        if args.only_matching
+            && !m.as_str().is_empty()
+            && !args.count
+            && !args.files_with_matches
+            && !args.quiet
+        {
+            append_line(
+                &mut out,
+                label,
+                show_path,
+                !args.no_line_number,
+                line_number + 1,
+                m.as_str(),
+            );
+        }
+        cursor = m.end();
+    }
+    (count, out)
+}
+
+fn scan_lines(
+    text: &str,
+    re: &regex::Regex,
+    args: &Args,
+    label: &str,
+    show_path: bool,
+) -> (usize, String) {
     let mut out = String::new();
     let mut count = 0;
     for (line_number, line) in text.lines().enumerate() {
-        let matched = re.is_match(line) != args.invert_match;
-        if matched {
+        if re.is_match(line) != args.invert_match {
             count += 1;
             if args.count || args.files_with_matches || args.quiet {
                 continue;
             }
-            if args.only_matching {
+            if args.only_matching && !args.invert_match {
                 for m in re.find_iter(line).filter(|m| !m.as_str().is_empty()) {
-                    out.push_str(&format_line(
+                    append_line(
+                        &mut out,
                         label,
                         show_path,
                         !args.no_line_number,
                         line_number + 1,
                         m.as_str(),
-                    ));
+                    );
                 }
             } else {
-                out.push_str(&format_line(
+                append_line(
+                    &mut out,
                     label,
                     show_path,
                     !args.no_line_number,
                     line_number + 1,
                     line,
-                ));
+                );
             }
         }
     }
     (count, out)
 }
 
-fn format_line(
+fn append_line(
+    out: &mut String,
     label: &str,
     show_path: bool,
     line_numbers: bool,
     number: usize,
     line: &str,
-) -> String {
-    let mut out = String::new();
+) {
     if show_path {
         out.push_str(label);
         out.push(':');
     }
     if line_numbers {
-        out.push_str(&number.to_string());
+        let _ = write!(out, "{number}");
         out.push(':');
     }
     out.push_str(line);
     out.push('\n');
-    out
 }
 
 #[cfg(test)]
@@ -381,6 +457,11 @@ mod tests {
         assert!(scan(&invalid, &re, &args).is_none());
         let re = RegexBuilder::new("a|e").build().unwrap();
         assert_eq!(scan(&text, &re, &args).unwrap().1.lines().count(), 3);
+        let re = RegexBuilder::new("^Beta").multi_line(true).build().unwrap();
+        assert_eq!(
+            scan(&text, &re, &args).unwrap().1,
+            format!("{}:2:Beta 42\n", text.display())
+        );
         let multiline = root.join("multiline.txt");
         std::fs::write(&multiline, "static\nint fn_probe()\n").unwrap();
         let re = RegexBuilder::new(r"static\s+int\s+\w+_probe\(")

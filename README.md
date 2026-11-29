@@ -4,7 +4,7 @@
 
 ![Benchmark chart: zero-grep, ripgrep, and instant-grep](benchmarks/latest.svg)
 
-On a pinned Linux kernel checkout (97,398 files, 1.68 GB) on an Apple M3 Max, warm `zg` searches were 8.9–26.3× faster than ripgrep for three selective queries, while matching its output exactly. A common `return` query was effectively tied. The first index build took 9.8 seconds; the index is local and stays fresh by checking file metadata on each search. [Full results and method](benchmarks/README.md).
+On a pinned Linux kernel checkout (97,398 files, 1.68 GB) on an Apple M3 Max, warm `zg` was 1.40× faster than instant-grep for `ACPI_COMPANION` and 1.03× faster for `MODULE_DEVICE_TABLE`, with exact output parity. A common `return` query was effectively tied, with `zg` about 1% slower. `zg` was 36× faster than ripgrep for `ACPI_COMPANION`. [Full results and method](benchmarks/README.md).
 
 ## Install
 
@@ -52,7 +52,7 @@ zg --no-index 'return' .
 
 ## How it works
 
-The index stores selective three-byte grams in compact, delta-encoded posting lists. Regex syntax is parsed to find required grams; alternations keep only grams common to every branch. Broad postings are omitted, which keeps the index smaller; if a pattern has no selective grams, `zg` safely scans the files. Candidate files always go through the Rust regex engine, so the index only removes impossible files and never supplies results itself.
+The index stores three-byte grams in compact, delta-encoded posting lists. Regex syntax is parsed to find required grams; alternations keep only grams common to every branch. Postings that cover more than 80% of files are omitted. Candidate files always go through the Rust regex engine, so the index only removes impossible files and never supplies results itself.
 
 ## Platform and performance
 
