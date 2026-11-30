@@ -1,64 +1,78 @@
 {
   "pattern": "MODULE_DEVICE_TABLE",
   "corpus": {
-    "name": "zero-grep-corpus-linux",
+    "name": "linux",
     "commit": "ebb7a8dc1e74c705daffe11c2faf38ec2628f838",
     "files": 97398,
-    "bytes": 1678604692
+    "bytes": 1678613934
   },
   "machine": {
     "os": "macOS-15.5-arm64-arm-64bit",
     "cpu": "Apple M3 Max",
     "memory_gb": 64.0
   },
-  "runs": 9,
-  "median_ms": {
-    "zero-grep": 529.801,
-    "ripgrep": 4932.366,
-    "instant-grep": 544.562
-  },
-  "samples_ms": {
-    "zero-grep": [
-      304.003,
-      553.831,
-      317.444,
-      713.238,
-      586.351,
-      529.801,
-      300.824,
-      544.062,
-      303.643
-    ],
-    "ripgrep": [
-      4774.265,
-      5031.328,
-      5032.875,
-      4761.67,
-      4996.774,
-      4743.87,
-      4932.366,
-      4870.255,
-      5086.486
-    ],
-    "instant-grep": [
-      555.437,
-      320.317,
-      544.562,
-      311.014,
-      552.826,
-      318.689,
-      634.299,
-      328.873,
-      717.322
-    ]
-  },
-  "outputs_match": true,
-  "output_sha256": "59badabfb37a39d2462f849c2316eec24e817f6515366492821d43a8eab0b7be",
   "tool_versions": {
-    "zero-grep": "zero-grep 0.1.1",
+    "zero-grep": "zero-grep 0.1.2",
     "ripgrep": "ripgrep 16.0.0",
     "instant-grep": "source 5691129"
   },
+  "runs": 9,
   "index_build_and_first_search_ms": {},
-  "output_lines": 10289
+  "median_ms": {
+    "zero-grep": 441.795,
+    "ripgrep": 5254.359,
+    "instant-grep": 548.72
+  },
+  "sample_iqr_ms": {
+    "zero-grep": [
+      343.359,
+      586.13
+    ],
+    "ripgrep": [
+      5137.348,
+      5314.77
+    ],
+    "instant-grep": [
+      329.975,
+      584.524
+    ]
+  },
+  "samples_ms": {
+    "zero-grep": [
+      441.795,
+      630.192,
+      343.359,
+      586.13,
+      398.455,
+      579.483,
+      326.818,
+      596.127,
+      297.14
+    ],
+    "ripgrep": [
+      5255.928,
+      5137.348,
+      5254.359,
+      5114.463,
+      5352.866,
+      5083.485,
+      5422.108,
+      5203.244,
+      5314.77
+    ],
+    "instant-grep": [
+      573.707,
+      336.082,
+      584.89,
+      329.975,
+      548.72,
+      323.681,
+      584.524,
+      328.121,
+      788.999
+    ]
+  },
+  "output_lines": 10289,
+  "outputs_match": true,
+  "output_sha256": "974e667e63170c9c51774acf59a73c2307f12db1880a41d142d2e4c55dee33b1"
 }

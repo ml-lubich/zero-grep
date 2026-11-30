@@ -89,7 +89,7 @@ svg.append(f'<text x="36" y="{legend_y+54}" fill="#9babb9" font-family="system-u
 first_search = next((item for item in data if item.get("index_build_and_first_search_ms")), None)
 if first_search:
     vals = first_search["index_build_and_first_search_ms"]
-    svg.append(f'<text x="36" y="{legend_y+74}" fill="#8bf0ce" font-family="system-ui,sans-serif" font-size="11">Rebuild + first search: zg {vals["zero-grep"] / 1000:.1f}s · instant-grep {vals["instant-grep"] / 1000:.1f}s</text>')
+    svg.append(f'<text x="36" y="{legend_y+74}" fill="#8bf0ce" font-family="system-ui,sans-serif" font-size="11">One rebuild + first search: zg {vals["zero-grep"] / 1000:.1f}s · instant-grep {vals["instant-grep"] / 1000:.1f}s</text>')
 svg.append('</svg>')
 (root / "benchmarks/latest.svg").write_text("\n".join(svg) + "\n")
 
@@ -126,9 +126,9 @@ if first_search:
     vals = first_search["index_build_and_first_search_ms"]
     lines += [
         "",
-        "### First search after rebuilding the index",
+        "### One first search after rebuilding the index",
         "",
-        "This measurement includes the forced index rebuild **and** the first quiet search; it is not an index-build-only benchmark.",
+        "This single measurement includes the forced index rebuild **and** the first quiet search; it is not an index-build-only benchmark or a nine-run median.",
         "",
         f"| zg | instant-grep |",
         f"|---:|---:|",
@@ -138,9 +138,25 @@ if first_search:
 version_text = ", ".join(f"{name}: `{version}`" for name, version in versions.items())
 if version_text:
     lines += ["", f"Tool versions: {version_text}."]
+broad = next((item for item in data if item["pattern"] == "return"), None)
+if broad and "instant-grep" in broad["median_ms"]:
+    zg_time = broad["median_ms"]["zero-grep"]
+    instant_time = broad["median_ms"]["instant-grep"]
+    edge = "lower" if zg_time < instant_time else "higher"
+    percent = abs(instant_time - zg_time) / instant_time * 100
+    ranges = []
+    for tool in ("zero-grep", "instant-grep"):
+        samples = broad.get("samples_ms", {}).get(tool, [])
+        if len(samples) >= 2:
+            ranges.append(statistics.quantiles(samples, n=4, method="inclusive")[0::2])
+    overlaps = len(ranges) == 2 and max(r[0] for r in ranges) <= min(r[1] for r in ranges)
+    spread = ", with overlapping middle-50% ranges" if overlaps else ""
+    broad_text = f"On the broad `return` query, zg's median latency was {percent:.1f}% {edge} than instant-grep{spread}."
+else:
+    broad_text = "Broad terms approach a full scan, so the index offers less benefit."
 lines += [
     "",
-    "zg is fastest when its index can rule out most files. Broad terms such as `return` match many files, so zg approaches a full scan and was about 1% slower than instant-grep in this run. These are machine- and corpus-specific measurements, not a universal speed guarantee.",
+    f"zg benefits most when its index can rule out most files. {broad_text} These are machine- and corpus-specific measurements, not a universal speed guarantee.",
     "",
     "The reference is [instant-grep-rs](https://github.com/HP2706/instant-grep-rs), an independent open-source implementation of the trigram-indexed search approach described in Cursor's fast search write-up. This benchmark does not compare Cursor's hosted product.",
     "",

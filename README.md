@@ -15,7 +15,7 @@
 
 ![Benchmark chart comparing zg, ripgrep, and instant-grep](benchmarks/latest.svg)
 
-On one pinned Linux kernel checkout (97,398 files, 1.68 GB) on an Apple M3 Max, warm `zg` searches were up to **34.7× faster than ripgrep** and **1.8× faster than instant-grep** across the tested selective and no-match queries. Output hashes matched exactly for every comparison. Broad searches get less benefit: `return` was about **1% slower than instant-grep** in this run. Rebuilding the index and doing the first search took 8.7 seconds for `zg` and 5.8 seconds for instant-grep, so these warm results apply after the index exists.
+On the pinned Linux kernel tree (97,398 files, 1.68 GB) on an Apple M3 Max, warm `zg` searches were up to **30.9× faster than ripgrep** and **1.49× faster than instant-grep** in nine-run comparisons. Every compared output hash matched. The broad `return` search was near-tied: zg's median was 3.2% lower, with overlapping middle-50% ranges. One forced index rebuild plus first search took 17.8 seconds for zg and 17.1 seconds for instant-grep. These results are specific to one machine and corpus; warm-search gains apply after the index exists.
 
 Those are measurements for one machine and corpus, not a universal speed promise. See the [full results and reproducible method](benchmarks/README.md).
 
